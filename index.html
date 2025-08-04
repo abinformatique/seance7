@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bakery - Fraîchement Cuit</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fdf9f3;
+      color: #3b2f2f;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #5a4333;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #b05a2e;
+    }
+
+    .btn-header {
+      background-color: #6b4226;
+      color: #f8f3ec;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .hero {
+      background-color: #f8f3ec;
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: auto;
+      color: #6e5a50;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .hero a {
+      padding: 12px 30px;
+      background-color: #6b4226;
+      color: #fff;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .why-choose {
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .why-choose h2 {
+      font-size: 28px;
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+      width: 300px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin: 15px 0 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #6b5c50;
+      padding: 0 15px 20px;
+    }
+
+    .card a {
+      background-color: #6b4226;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      text-decoration: none;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .visit-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 40px;
+      flex-wrap: wrap;
+    }
+
+    .visit-text {
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .visit-text h2 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .visit-text a {
+      background-color: #6b4226;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    .visit-gallery {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      max-width: 500px;
+    }
+
+    .visit-gallery img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .bottom-section {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      background-color: #fdf6ee;
+    }
+
+    .bottom-card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .bottom-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .bottom-card h3 {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .order-form {
+      background-color: #fff9f4;
+      padding: 60px 40px;
+      text-align: center;
+    }
+
+    .order-form h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #5a3b2e;
+    }
+
+    .order-form p {
+      color: #7c6c63;
+      margin-bottom: 30px;
+    }
+
+    .order-form form {
+      max-width: 600px;
+      margin: auto;
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #5a3b2e;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .order-form button {
+      background-color: #6b4226;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .order-form button:hover {
+      background-color: #54321d;
+    }
+
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #6b4226;
+      color: white;
+    }
+
+    /* Animations d’entrée (fade + slide) */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Appliquer des animations aux grandes sections */
+  .hero, .why-choose, .visit-section, .bottom-section, .order-form, footer {
+    animation: fadeInUp 1s ease both;
+  }
+
+  /* Animation différée pour chaque carte */
+  .card, .bottom-card, .visit-gallery img {
+    animation: fadeIn 1s ease both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover, .bottom-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Transitions sur les boutons et liens */
+  a, button {
+    transition: all 0.3s ease;
+  }
+
+  a:hover, button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+
+  /* Animation du header */
+  header {
+    animation: fadeIn 1s ease both;
+  }
+
+  /* Animation individuelle pour les images dans la galerie */
+  .visit-gallery img {
+    transition: transform 0.3s ease;
+  }
+  .visit-gallery img:hover {
+    transform: scale(1.05);
+  }
+
+  /* Animation des éléments du formulaire */
+  .order-form input,
+  .order-form select,
+  .order-form textarea {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .order-form input:focus,
+  .order-form select:focus,
+  .order-form textarea:focus {
+    border-color: #b05a2e;
+    box-shadow: 0 0 5px rgba(176, 90, 46, 0.3);
+  }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">BAKERY</div>
+    <nav>
+      <a href="#">Accueil</a>
+      <a href="#">Menu</a>
+      <a href="#">À propos</a>
+      <a href="#">Commande</a>
+      <a href="#">Contact</a>
+    </nav>
+    <a class="btn-header" href="#">Commander</a>
+  </header>
+
+  <section class="hero">
+    <h1>Freshly Baked, Just for You!</h1>
+    <p>Découvrez nos pains artisanaux, viennoiseries sucrées et gâteaux faits sur mesure chaque jour dans notre boulangerie locale.</p>
+    <a href="#">Commander maintenant</a>
+  </section>
+
+  <section class="why-choose">
+    <h2>Pourquoi nous choisir ?</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80" alt="bread">
+        <h3>Artisan Breads</h3>
+        <p>Pains faits maison, croûte croustillante et mie moelleuse.</p>
+        <a href="#">Voir</a>
+      </div>
+      <div class="card">
+        <img src="https://media.istockphoto.com/id/497959594/fr/photo/des-g%C3%A2teaux.webp?a=1&b=1&s=612x612&w=0&k=20&c=YZeb7r0NaatJoQMdsVMdZZQBsob8yIlVRTtwrf_F6PQ=" alt="pastry">
+        <h3>Sweet Pastries</h3>
+        <p>Viennoiseries légères, sucrées et fondantes en bouche.</p>
+        <a href="#">Voir</a>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="cake">
+        <h3>Custom Cakes</h3>
+        <p>Personnalisez vos gâteaux pour toutes les occasions.</p>
+        <a href="#">Voir</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit-section">
+    <div class="visit-text">
+      <h2>Visit Us Today</h2>
+      <p>Nous sommes ouverts tous les jours. Passez découvrir notre sélection gourmande sur place.</p>
+      <a href="#">Visiter</a>
+    </div>
+    <div class="visit-gallery">
+      <img src="https://images.unsplash.com/photo-1514056052883-d017fddd0426?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGdhdGF1eHxlbnwwfHwwfHx8MA%3D%3D" alt="">
+      <img src="https://media.istockphoto.com/id/508459346/fr/photo/vitrine-de-desserts-dans-une-p%C3%A2tisserie.webp?a=1&b=1&s=612x612&w=0&k=20&c=Y6-e50r1ddSdQwQkgxCx8xpoqYC11qz3zzocf90795Q=" alt="">
+      <img src="https://media.istockphoto.com/id/645542956/fr/photo/p%C3%A2tisserie-fran%C3%A7aise.webp?a=1&b=1&s=612x612&w=0&k=20&c=fbMbmlQ0O_YPo2ocXAoZUYQZeQUKp2Vslu6z-HCGXZ8=" alt="">
+      <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80" alt="">
+    </div>
+  </section>
+
+  <section class="bottom-section">
+    <div class="bottom-card">
+      <img src="https://images.unsplash.com/photo-1623334044303-241021148842?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fENyb2lzc2FudCUyMEJldXJyZXxlbnwwfHwwfHx8MA%3D%3D" alt="">
+      <h3>Croissant Beurre</h3>
+    </div>
+    <div class="bottom-card">
+      <img src="https://plus.unsplash.com/premium_photo-1713371128106-3d4c5ad9e308?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TW9lbGxldXglMjBGcmFtYm9pc2V8ZW58MHx8MHx8fDA%3D" alt="">
+      <h3>Moelleux Framboise</h3>
+    </div>
+    <div class="bottom-card">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="">
+      <h3>Mini Cake Fraise</h3>
+    </div>
+  </section>
+
+  <section class="order-form">
+    <h2>🧁 Passer une commande</h2>
+    <p>Remplissez le formulaire ci-dessous pour commander nos délices.</p>
+    <form action="#" method="POST">
+      <div class="form-group">
+        <label for="name">Nom complet</label>
+        <input type="text" id="name" name="name" placeholder="Votre nom" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse Email</label>
+        <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="product">Produit</label>
+        <select id="product" name="product" required>
+          <option value="">-- Choisissez un produit --</option>
+          <option value="pain">Pain Artisanal</option>
+          <option value="viennoiserie">Viennoiserie</option>
+          <option value="gateau">Gâteau personnalisé</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">Quantité</label>
+        <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Détails ou demandes spécifiques..."></textarea>
+      </div>
+
+      <button type="submit">Envoyer la commande</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Bakery. Tous droits réservés.</p>
+  </footer>
+
+</body>
+</html>
